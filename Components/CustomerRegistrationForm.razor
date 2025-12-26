@@ -1,0 +1,74 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<div class="mb-4 mt-3 text-start mx-3">
+     <div class="mb-1">
+          <h5 class="text-center">Customer Contact Form</h5>
+     </div>
+     @if (isFormValid)
+     {
+          <div class="alert alert-success" role="alert">
+               Form submitted successfully!
+          </div>
+     }
+
+     <EditForm Model="@customer" OnValidSubmit="HandleValidSubmit">
+          <DataAnnotationsValidator />
+          <div class="form-group">
+               <label for="Fullname">Full Name <span class="text-danger">*</span></label>
+               <InputText @bind-Value="customer.Fullname" class="form-control" placeholder="Enter your full name" />
+               <ValidationMessage For="@(() => customer.Fullname)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="Email">Email <span class="text-danger">*</span></label>
+               <InputText @bind-Value="customer.Email" class="form-control" placeholder="Enter your emnail" />
+               <ValidationMessage For="@(() => customer.Email)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="PhoneNumber">Phone Number <span class="text-danger">*</span></label>
+               <InputText @bind-Value="customer.PhoneNumber" class="form-control"
+                    placeholder="Enter your phone number" />
+               <ValidationMessage For="@(() => customer.PhoneNumber)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="Address">Address</label>
+               <InputText @bind-Value="customer.Address" class="form-control" placeholder="Enter your address" />
+               <ValidationMessage For="@(() => customer.Address)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="Message">Message <span class="text-danger">*</span></label>
+               <InputTextArea @bind-Value="customer.Message" class="form-control" rows="5"
+                    placeholder="Enter your message" />
+               <ValidationMessage For="@(() => customer.Message)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="ConsultService">Select Service <span class="text-danger">*</span></label>
+               <InputSelect @bind-Value="customer.ConsultService" class="form-select">
+                    <option value="">Choose...</option>
+                    <option value="Financial Service">Financial Service</option>
+                    <option value="After Sell Service">After Sell Service</option>
+                    <option value="Complaint Service">Complaint Service</option>
+                    <option value="Branding Service">Branding Service</option>
+               </InputSelect>
+               <ValidationMessage For="@(() => customer.ConsultService)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group form-check mt-1">
+               <InputCheckbox @bind-Value="customer.IsAgreementChecked" class="form-check-input" checked="true" />
+               <label class="form-check-label" for="IsAgreementChecked">
+                    I agree to the terms and conditions <span class="text-danger">*</span>
+               </label>
+
+          </div>
+          <ValidationMessage For="@(() => customer.IsAgreementChecked)" class="invalid-feedback d-block" />
+          <button type="submit" class="btn btn-dark mt-3 w-100">Submit</button>
+     </EditForm>
+</div>
+
+@code {
+     private Customer customer = new Customer();
+     private bool isFormValid = false;
+
+     private void HandleValidSubmit()
+     {
+          isFormValid = true;
+     }
+}

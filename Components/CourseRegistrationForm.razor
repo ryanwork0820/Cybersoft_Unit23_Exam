@@ -1,0 +1,91 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<div class="mb-4 mt-3 text-start mx-3">
+     <div class="mb-1">
+          <h5 class="text-center">Course Registration Form</h5>
+     </div>
+     @if (isFormValid)
+     {
+          <div class="alert alert-success" role="alert">
+               Form submitted successfully!
+          </div>
+     }
+
+     <EditForm Model="@registration" OnValidSubmit="HandleValidSubmit">
+          <DataAnnotationsValidator />
+          <div class="form-group">
+               <label for="Fullname">Full Name <span class="text-danger">*</span></label>
+               <InputText @bind-Value="registration.Fullname" class="form-control" placeholder="Enter your full name" />
+               <ValidationMessage For="@(() => registration.Fullname)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="Email">Email <span class="text-danger">*</span></label>
+               <InputText @bind-Value="registration.Email" class="form-control" placeholder="Enter your emnail" />
+               <ValidationMessage For="@(() => registration.Email)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="PhoneNumber">Phone Number <span class="text-danger">*</span></label>
+               <InputText @bind-Value="registration.PhoneNumber" class="form-control"
+                    placeholder="Enter your phone number" />
+               <ValidationMessage For="@(() => registration.PhoneNumber)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="CourseName">Select Course <span class="text-danger">*</span></label>
+               <InputSelect @bind-Value="registration.CourseName" class="form-select">
+                    <option value="">Choose...</option>
+                    <option value="Dotnet Fullstack">Dotnet Fullstack</option>
+                    <option value="NodeJS">NodeJS</option>
+                    <option value="Automation tester">Automation tester</option>
+                    <option value="Manual Tester">Manual Tester</option>
+               </InputSelect>
+               <ValidationMessage For="@(() => registration.CourseName)" class="invalid-feedback d-block" />
+          </div>
+
+          <div class="form-group">
+               <label for="StudyMode">Study Mode <span class="text-danger">*</span></label>
+               <InputRadioGroup @bind-Value="registration.StudyMode" class="d-flex gap-3">
+                    <div class="form-check">
+                         <InputRadio class="form-check-input" Value="@("Offline")" />
+                         <label class="form-check-label">Offline</label>
+                    </div>
+                    <div class="form-check">
+                         <InputRadio class="form-check-input" Value="@("Online")" />
+                         <label class="form-check-label">Online</label>
+                    </div>
+               </InputRadioGroup>
+
+               <ValidationMessage For="@(() => registration.StudyMode)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="PrefferStartDate">Preffer Start Date <span class="text-danger">*</span></label>
+               <InputDate @bind-Value="registration.PrefferStartDate" class="form-control"
+                    placeholder="Enter your start date" />
+               <ValidationMessage For="@(() => registration.PrefferStartDate)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group">
+               <label for="AdditionalNotes">Comments or Notes</label>
+               <InputTextArea @bind-Value="registration.AdditionalNotes" class="form-control" rows="5"
+                    placeholder="Enter your comments or notes" />
+               <ValidationMessage For="@(() => registration.AdditionalNotes)" class="invalid-feedback d-block" />
+          </div>
+          <div class="form-group form-check mt-1">
+               <InputCheckbox @bind-Value="registration.IsAgreementChecked" class="form-check-input" checked="true" />
+               <label class="form-check-label" for="IsAgreementChecked">
+                    I agree to the terms and conditions <span class="text-danger">*</span>
+               </label>
+
+          </div>
+          <ValidationMessage For="@(() => registration.IsAgreementChecked)" class="invalid-feedback d-block" />
+          <button type="submit" class="btn btn-dark mt-3 w-100">Register</button>
+     </EditForm>
+</div>
+
+@code {
+     private CourseRegistration registration = new CourseRegistration();
+     private bool isFormValid = false;
+
+     private void HandleValidSubmit()
+     {
+          isFormValid = true;
+     }
+}

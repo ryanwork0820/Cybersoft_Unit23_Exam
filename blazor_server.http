@@ -1,0 +1,6 @@
+@blazor_server_HostAddress = http://localhost:5182
+
+GET {{blazor_server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
